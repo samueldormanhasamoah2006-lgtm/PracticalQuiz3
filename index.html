@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar System</title>
+  <script src="script/aframe.min.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; background: #000; }
+  </style>
+</head>
+<body>
+  <a-scene loading-screen="enabled: false">
+
+    <!-- ═══════════════════════════════ ASSETS ═══════════════════════════════
+         timeout="0" → scene renders immediately, textures stream in as ready  -->
+    <a-assets timeout="0">
+      <img id="sunTexture"      src="texture/2k_sun.jpg"                crossorigin="anonymous" />
+      <img id="mercuryTexture"  src="texture/2k_mercury.jpg"            crossorigin="anonymous" />
+      <img id="venusTexture"    src="texture/2k_venus_atmosphere.jpg"   crossorigin="anonymous" />
+      <img id="earthTexture"    src="texture/2k_earth_daymap.jpg"       crossorigin="anonymous" />
+      <img id="moonTexture"     src="texture/2k_moon.jpg"               crossorigin="anonymous" />
+      <img id="marsTexture"     src="texture/2k_mars.jpg"               crossorigin="anonymous" />
+      <img id="jupiterTexture"  src="texture/2k_jupiter.jpg"            crossorigin="anonymous" />
+      <img id="saturnTexture"   src="texture/2k_saturn.jpg"             crossorigin="anonymous" />
+      <img id="saturnRing"      src="texture/2k_saturn_ring_alpha.png"  crossorigin="anonymous" />
+      <img id="uranusTexture"   src="texture/2k_uranus.jpg"             crossorigin="anonymous" />
+      <img id="neptuneTexture"  src="texture/2k_neptune.jpg"            crossorigin="anonymous" />
+      <img id="skyTexture"      src="texture/2k_stars_milky_way.jpg"    crossorigin="anonymous" />
+    </a-assets>
+
+    <!-- ═══════════════════════════════ SKY ═══════════════════════════════════ -->
+    <a-sky src="#skyTexture" radius="500"></a-sky>
+
+    <!-- ═══════════════════════════════ LIGHTING ══════════════════════════════ -->
+    <a-entity light="type: ambient; intensity: 0.35; color: #b0ccff"></a-entity>
+    <a-entity light="type: point; intensity: 5.5; distance: 320; decay: 1.4; color: #fff8e0"
+              position="0 0 0"></a-entity>
+    <a-entity light="type: hemisphere; skyColor: #ffe8a0; groundColor: #203060; intensity: 0.3"></a-entity>
+
+    <!-- ═══════════════════════════════ SUN ═══════════════════════════════════ -->
+    <a-entity id="sun"
+      geometry="primitive: sphere; radius: 3; segmentsWidth: 64; segmentsHeight: 64"
+      material="shader: standard; src: #sunTexture; emissive: #ff8800; emissiveIntensity: 1.8; roughness: 0.5; metalness: 0; npot: true"
+      position="0 0 0"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 22000; easing: linear">
+    </a-entity>
+
+    <!-- Sun glow halo -->
+    <a-entity
+      geometry="primitive: sphere; radius: 3.45"
+      material="shader: flat; color: #ffaa00; opacity: 0.12; transparent: true; side: back"
+      position="0 0 0">
+    </a-entity>
+
+    <!-- ══════════════════════════════ MERCURY ════════════════════════════════ -->
+    <a-entity id="mercuryOrbit"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 8800; easing: linear">
+      <a-ring radius-inner="5.3" radius-outer="5.36" color="#aaaacc"
+        opacity="0.35" rotation="-90 0 0"
+        material="shader: flat; transparent: true">
+      </a-ring>
+      <a-sphere id="mercury" position="5.3 0 0" radius="0.22"
+        material="shader: standard; src: #mercuryTexture; roughness: 0.9; metalness: 0; npot: true"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 5800; easing: linear">
+      </a-sphere>
+    </a-entity>
+
+    <!-- ══════════════════════════════ VENUS ══════════════════════════════════ -->
+    <a-entity id="venusOrbit"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 22500; easing: linear">
+      <a-ring radius-inner="7.3" radius-outer="7.36" color="#aaaacc"
+        opacity="0.35" rotation="-90 0 0"
+        material="shader: flat; transparent: true">
+      </a-ring>
+      <a-sphere id="venus" position="7.3 0 0" radius="0.37"
+        material="shader: standard; src: #venusTexture; roughness: 0.8; metalness: 0; npot: true"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear">
+      </a-sphere>
+    </a-entity>
+
+    <!-- ══════════════════════════════ EARTH + MOON ═══════════════════════════ -->
+    <a-entity id="earthOrbit"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 36500; easing: linear">
+      <a-ring radius-inner="9.4" radius-outer="9.46" color="#aaaacc"
+        opacity="0.35" rotation="-90 0 0"
+        material="shader: flat; transparent: true">
+      </a-ring>
+      <a-sphere id="earth" position="9.4 0 0" radius="0.40"
+        material="shader: standard; src: #earthTexture; roughness: 0.6; metalness: 0.1; npot: true"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+      </a-sphere>
+      <!-- Moon orbiting Earth -->
+      <a-entity id="moonOrbit" position="9.4 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 4800; easing: linear">
+        <a-sphere id="moon" position="0.80 0 0" radius="0.11"
+          material="shader: standard; src: #moonTexture; roughness: 1; metalness: 0; npot: true"
+          animation="property: rotation; to: 0 360 0; loop: true; dur: 12000; easing: linear">
+        </a-sphere>
+      </a-entity>
+    </a-entity>
+
+    <!-- ══════════════════════════════ MARS ═══════════════════════════════════ -->
+    <a-entity id="marsOrbit"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 68700; easing: linear">
+      <a-ring radius-inner="11.8" radius-outer="11.86" color="#aaaacc"
+        opacity="0.35" rotation="-90 0 0"
+        material="shader: flat; transparent: true">
+      </a-ring>
+      <a-sphere id="mars" position="11.8 0 0" radius="0.30"
+        material="shader: standard; src: #marsTexture; roughness: 0.9; metalness: 0; npot: true"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 16000; easing: linear">
+      </a-sphere>
+    </a-entity>
+
+    <!-- ══════════════════════════════ JUPITER ════════════════════════════════ -->
+    <a-entity id="jupiterOrbit"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 43000; easing: linear">
+      <a-ring radius-inner="15.5" radius-outer="15.56" color="#aaaacc"
+        opacity="0.35" rotation="-90 0 0"
+        material="shader: flat; transparent: true">
+      </a-ring>
+      <a-sphere id="jupiter" position="15.5 0 0" radius="1.00"
+        material="shader: standard; src: #jupiterTexture; roughness: 0.7; metalness: 0; npot: true"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 8000; easing: linear">
+      </a-sphere>
+    </a-entity>
+
+    <!-- ══════════════════════════════ SATURN ════════════════════════════════ -->
+    <a-entity id="saturnOrbit"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 58000; easing: linear">
+      <a-ring radius-inner="20.0" radius-outer="20.06" color="#aaaacc"
+        opacity="0.35" rotation="-90 0 0"
+        material="shader: flat; transparent: true">
+      </a-ring>
+      <a-sphere id="saturn" position="20.0 0 0" radius="0.85"
+        material="shader: standard; src: #saturnTexture; roughness: 0.8; metalness: 0; npot: true"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+      </a-sphere>
+      <!-- Saturn's rings -->
+      <a-ring position="20.0 0 0"
+        radius-inner="1.10" radius-outer="1.75"
+        rotation="-72 0 25"
+        material="shader: flat; src: #saturnRing; transparent: true; opacity: 0.88; side: double; npot: true">
+      </a-ring>
+    </a-entity>
+
+    <!-- ══════════════════════════════ URANUS ════════════════════════════════ -->
+    <a-entity id="uranusOrbit"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 72000; easing: linear">
+      <a-ring radius-inner="24.5" radius-outer="24.56" color="#aaaacc"
+        opacity="0.35" rotation="-90 0 0"
+        material="shader: flat; transparent: true">
+      </a-ring>
+      <a-sphere id="uranus" position="24.5 0 0" radius="0.68"
+        material="shader: standard; src: #uranusTexture; roughness: 0.7; metalness: 0; npot: true"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 14000; easing: linear">
+      </a-sphere>
+    </a-entity>
+
+    <!-- ══════════════════════════════ NEPTUNE ════════════════════════════════ -->
+    <a-entity id="neptuneOrbit"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 90000; easing: linear">
+      <a-ring radius-inner="28.8" radius-outer="28.86" color="#aaaacc"
+        opacity="0.35" rotation="-90 0 0"
+        material="shader: flat; transparent: true">
+      </a-ring>
+      <a-sphere id="neptune" position="28.8 0 0" radius="0.65"
+        material="shader: standard; src: #neptuneTexture; roughness: 0.7; metalness: 0; npot: true"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 16000; easing: linear">
+      </a-sphere>
+    </a-entity>
+
+    <!-- ══════════════════════════════ PLUTO ══════════════════════════════════ -->
+    <a-entity id="plutoOrbit"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 110000; easing: linear">
+      <a-ring radius-inner="33.0" radius-outer="33.06" color="#aaaacc"
+        opacity="0.28" rotation="-90 0 0"
+        material="shader: flat; transparent: true">
+      </a-ring>
+      <a-sphere id="pluto" position="33.0 0 0" radius="0.16"
+        material="shader: standard; src: #moonTexture; roughness: 1; metalness: 0; npot: true"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 13000; easing: linear">
+      </a-sphere>
+    </a-entity>
+
+    <!-- ═══════════════════════════ CAMERA ═══════════════════════════════════ -->
+    <a-entity camera
+      position="0 12 42"
+      wasd-controls="acceleration: 30"
+      look-controls="pointerLockEnabled: true">
+    </a-entity>
+
+  </a-scene>
+</body>
+</html>
